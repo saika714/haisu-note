@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b2f2a" />
+    <meta
+      name="description"
+      content="売り子の販売実績を記録し、条件が近い日と杯数・販売方法を比較するアプリ"
+    />
+    <title>杯数ノート</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__inner">
+          <h1>売り子販売記録</h1>
+        </div>
+      </header>
+
+      <main>
+        <section id="record-view" class="view view--active" aria-label="販売記録入力">
+
+          <section class="improvement-card" aria-labelledby="improvement-title">
+            <div class="improvement-card__heading">
+              <h2 id="improvement-title">杯数が上がった日の販売行動</h2>
+              <span>半額デーを除く</span>
+            </div>
+            <ul id="improvement-list" class="improvement-list"></ul>
+          </section>
+
+          <form id="sales-form" class="record-card" novalidate>
+            <input id="editing-id" type="hidden" />
+
+            <div class="form-section">
+              <div class="form-section__number" aria-hidden="true">01</div>
+              <div class="form-section__body">
+                <div class="form-section__title">
+                  <div>
+                    <h3>試合の情報</h3>
+                  </div>
+                </div>
+                <div class="form-grid form-grid--date">
+                  <label class="field">
+                    <span class="field__label">試合日</span>
+                    <span class="input-shell input-shell--calendar">
+                      <input id="game-date" name="date" type="date" required />
+                    </span>
+                    <span class="field__error" data-error-for="date"></span>
+                  </label>
+
+                  <label class="field">
+                    <span class="field__label">対戦チーム</span>
+                    <span class="input-shell input-shell--select">
+                      <select id="opponent" name="opponent" required>
+                        <option value="">選んでください</option>
+                        <option value="巨人">巨人</option>
+                        <option value="阪神">阪神</option>
+                        <option value="広島">広島</option>
+                        <option value="DeNA">DeNA</option>
+                        <option value="中日">中日</option>
+                        <option value="オリックス">オリックス</option>
+                        <option value="ソフトバンク">ソフトバンク</option>
+                        <option value="日本ハム">日本ハム</option>
+                        <option value="ロッテ">ロッテ</option>
+                        <option value="楽天">楽天</option>
+                        <option value="西武">西武</option>
+                        <option value="その他">その他</option>
+                      </select>
+                    </span>
+                    <span class="field__error" data-error-for="opponent"></span>
+                  </label>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section__number" aria-hidden="true">02</div>
+              <div class="form-section__body">
+                <div class="form-section__title">
+                  <div>
+                    <h3>当日の条件</h3>
+                  </div>
+                </div>
+
+                <fieldset class="field fieldset-reset weather-field">
+                  <legend class="field__label">天気</legend>
+                  <div class="weather-options">
+                    <label>
+                      <input type="radio" name="weather" value="sunny" checked />
+                      <span><i class="weather-icon weather-icon--sunny" aria-hidden="true"></i>晴れ</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="weather" value="cloudy" />
+                      <span><i class="weather-icon weather-icon--cloudy" aria-hidden="true"></i>曇り</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="weather" value="drizzle" />
+                      <span><i class="weather-icon weather-icon--drizzle" aria-hidden="true"></i>小雨</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="weather" value="rain" />
+                      <span><i class="weather-icon weather-icon--rain" aria-hidden="true"></i>雨</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="form-grid form-grid--three">
+                  <label class="field">
+                    <span class="field__label">気温</span>
+                    <span class="input-shell input-shell--unit">
+                      <input id="temperature" name="temperature" type="number" inputmode="decimal" min="-10" max="50" step="0.1" placeholder="例 27.5" required />
+                      <span>℃</span>
+                    </span>
+                    <span class="field__error" data-error-for="temperature"></span>
+                  </label>
+
+                  <label class="field">
+                    <span class="field__label">動員数</span>
+                    <span class="input-shell input-shell--unit">
+                      <input id="attendance" name="attendance" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="例 28500" required />
+                      <span>人</span>
+                    </span>
+                    <span class="field__error" data-error-for="attendance"></span>
+                  </label>
+
+                  <label class="field field--cups">
+                    <span class="field__label">販売杯数</span>
+                    <span class="input-shell input-shell--unit">
+                      <input id="cups" name="cups" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="例 86" required />
+                      <span>杯</span>
+                    </span>
+                    <span class="field__error" data-error-for="cups"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section form-section--last">
+              <div class="form-section__number" aria-hidden="true">03</div>
+              <div class="form-section__body">
+                <div class="form-section__title">
+                  <div>
+                    <h3>今日の販売方法</h3>
+                  </div>
+                </div>
+                <label class="field">
+                  <span class="field__label">販売方法・変えた点</span>
+                  <textarea
+                    id="sales-method"
+                    name="method"
+                    rows="5"
+                    required
+                  ></textarea>
+                  <span class="field__error" data-error-for="method"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button id="cancel-edit" class="button button--ghost" type="button" hidden>修正をやめる</button>
+              <button class="button button--primary" type="submit">
+                <span id="submit-label">記録して比較する</span>
+                <span class="button__mark" aria-hidden="true">％</span>
+              </button>
+            </div>
+          </form>
+
+          <section id="comparison-result" class="comparison" aria-live="polite" hidden></section>
+        </section>
+
+        <section id="history-view" class="view" aria-labelledby="history-title" hidden>
+          <div class="section-heading section-heading--history">
+            <div>
+              <h2 id="history-title">販売履歴</h2>
+            </div>
+            <span id="history-count" class="record-count">0件</span>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="メインメニュー">
+        <button class="bottom-nav__item bottom-nav__item--active" type="button" data-view="record">
+          <span class="nav-icon nav-icon--record" aria-hidden="true"></span>
+          <span>記録する</span>
+        </button>
+        <button class="bottom-nav__item" type="button" data-view="history">
+          <span class="nav-icon nav-icon--history" aria-hidden="true"></span>
+          <span>履歴</span>
+          <span id="nav-count" class="nav-count" hidden>0</span>
+        </button>
+      </nav>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="./historical-data.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
